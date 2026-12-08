@@ -1,0 +1,221 @@
+// Skema database PlateWise.
+// Istilah domain (kelas, satuan, kode TKPI, dst.) mengikuti format JSON layanan ML
+// supaya data dari /deteksi dan /rekomendasi bisa disimpan tanpa banyak terjemahan.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Pengguna ----------
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  profile Profile?
+  meals   Meal[]
+
+  @@map("users")
+}
+
+enum Sex {
+  LAKI_LAKI
+  PEREMPUAN
+}
+
+enum AkgSource {
+  TABEL // diambil dari tabel AKG berdasarkan jenis kelamin dan umur
+  MANUAL // diisi sendiri oleh pengguna
+}
+
+/// Profil gizi. AKG harian (g/hari) dikirim ke layanan ML; target satu kali makan = 1/3 AKG.
+model Profile {
+  userId         String    @id @map("user_id")
+  sex            Sex?
+  birthDate      DateTime? @map("birth_date") @db.Date
+  ageGroup       String?   @map("age_group") // contoh: "19-29"
+  akgProtein     Float     @map("akg_protein")
+  akgLemak       Float     @map("akg_lemak")
+  akgKarbohidrat Float     @map("akg_karbohidrat")
+  akgSource      AkgSource @default(TABEL) @map("akg_source")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+/// Tabel AKG (Permenkes No. 28 Tahun 2019), g/orang/hari.
+model AkgReference {
+  id          Int    @id @default(autoincrement())
+  sex         Sex
+  ageGroup    String @map("age_group")
+  protein     Float
+  lemak       Float
+  karbohidrat Float
+
+  @@unique([sex, ageGroup])
+  @@map("akg_references")
+}
+
+// ---------- Menu (dari GET /menu layanan ML) ----------
+
+model Food {
+  id                  Int     @id @default(autoincrement())
+  kelas               String  @unique // "tempe goreng"
+  satuan              String // "potong", "porsi", "sendok"
+  langkah             Float // kelipatan perubahan porsi
+  batasAtas           Float   @map("batas_atas")
+  bisaDideteksi       Boolean @map("bisa_dideteksi")
+  dihitungPerPotong   Boolean @map("dihitung_per_potong")
+  tidakBolehDikurangi Boolean @map("tidak_boleh_dikurangi")
+
+  variants FoodVariant[]
+
+  @@map("foods")
+}
+
+model FoodVariant {
+  id        Int     @id @default(autoincrement())
+  foodId    Int     @map("food_id")
+  kodeTkpi  String  @map("kode_tkpi")
+  namaTkpi  String  @map("nama_tkpi")
+  isDefault Boolean @default(false) @map("is_default") // "bawaan"
+
+  food Food @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@unique([foodId, kodeTkpi])
+  @@map("food_variants")
+}
+
+// ---------- Piring dan riwayat ----------
+
+enum MealType {
+  SARAPAN
+  MAKAN_SIANG
+  MAKAN_MALAM
+  SELINGAN
+}
+
+/// Satu piring di riwayat. Scan asli tidak disimpan: yang disimpan adalah piring final
+/// (hasil koreksi pengguna, atau hasil deteksi kalau tidak dikoreksi) beserta rekomendasinya.
+model Meal {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  mealType          MealType @map("meal_type")
+  eatenAt           DateTime @default(now()) @map("eaten_at")
+  photoPath         String?  @map("photo_path") // file di UPLOAD_DIR, bukan base64
+  totalEnergiKkal   Float    @map("total_energi_kkal")
+  totalProteinG     Float    @map("total_protein_g")
+  totalLemakG       Float    @map("total_lemak_g")
+  totalKarbohidratG Float    @map("total_karbohidrat_g")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items          MealItem[]
+  recommendation Recommendation?
+
+  @@index([userId, eatenAt])
+  @@map("meals")
+}
+
+enum ItemSource {
+  TERDETEKSI // langsung dari deteksi
+  DIKOREKSI // terdeteksi lalu diubah pengguna (jumlah atau varian)
+  MANUAL // ditambah pengguna
+}
+
+/// Isi piring final dengan estimasi gizi per item ("estimasi.items").
+model MealItem {
+  id           Int        @id @default(autoincrement())
+  mealId       String     @map("meal_id")
+  kelas        String
+  kodeTkpi     String?    @map("kode_tkpi")
+  namaTkpi     String?    @map("nama_tkpi")
+  jumlah       Float
+  satuan       String?
+  beratG       Float?     @map("berat_g")
+  energiKkal   Float?     @map("energi_kkal")
+  proteinG     Float?     @map("protein_g")
+  lemakG       Float?     @map("lemak_g")
+  karbohidratG Float?     @map("karbohidrat_g")
+  source       ItemSource @default(TERDETEKSI)
+
+  meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+
+  @@unique([mealId, kelas])
+  @@map("meal_items")
+}
+
+/// Rekomendasi hasil optimasi: objek sendiri, terpisah dari piring yang dimakan.
+model Recommendation {
+  id                      String   @id @default(cuid())
+  mealId                  String   @unique @map("meal_id")
+  akgProtein              Float    @map("akg_protein") // AKG harian yang dipakai saat itu
+  akgLemak                Float    @map("akg_lemak")
+  akgKarbohidrat          Float    @map("akg_karbohidrat")
+  gizi                    Json // target, awal, rekomendasi, selisih per makronutrien
+  jumlahLangkah           Int      @map("jumlah_langkah")
+  maksimalLangkah         Int      @map("maksimal_langkah")
+  fungsiTujuanAwal        Float?   @map("fungsi_tujuan_awal")
+  fungsiTujuanRekomendasi Float?   @map("fungsi_tujuan_rekomendasi")
+  // total gizi piring versi rekomendasi
+  totalEnergiKkal         Float    @map("total_energi_kkal")
+  totalProteinG           Float    @map("total_protein_g")
+  totalLemakG             Float    @map("total_lemak_g")
+  totalKarbohidratG       Float    @map("total_karbohidrat_g")
+  createdAt               DateTime @default(now()) @map("created_at")
+
+  meal  Meal                 @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  steps RecommendationStep[]
+  items RecommendationItem[]
+
+  @@map("recommendations")
+}
+
+/// Langkah saran ("rekomendasi.saran"), hanya ditampilkan.
+model RecommendationStep {
+  id               Int     @id @default(autoincrement())
+  recommendationId String  @map("recommendation_id")
+  urutan           Int
+  aksi             String // "tambah" | "kurangi"
+  kelas            String
+  kodeTkpi         String? @map("kode_tkpi")
+  namaTkpi         String? @map("nama_tkpi")
+  jumlah           Float
+  satuan           String?
+  teks             String
+
+  recommendation Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+
+  @@map("recommendation_steps")
+}
+
+/// Isi piring versi rekomendasi (piring final + langkah saran).
+model RecommendationItem {
+  id               Int     @id @default(autoincrement())
+  recommendationId String  @map("recommendation_id")
+  kelas            String
+  kodeTkpi         String? @map("kode_tkpi")
+  namaTkpi         String? @map("nama_tkpi")
+  jumlah           Float
+  satuan           String?
+  beratG           Float?  @map("berat_g")
+  energiKkal       Float?  @map("energi_kkal")
+  proteinG         Float?  @map("protein_g")
+  lemakG           Float?  @map("lemak_g")
+  karbohidratG     Float?  @map("karbohidrat_g")
+
+  recommendation Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+
+  @@map("recommendation_items")
+}

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone", // dipakai docker/web.Dockerfile
   cacheComponents: true,
   partialPrefetching: true,
 };

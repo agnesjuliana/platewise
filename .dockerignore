@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+landing
+integration
+contoh-json
+uploads
+.env

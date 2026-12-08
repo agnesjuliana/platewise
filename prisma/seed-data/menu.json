@@ -1,0 +1,276 @@
+[
+  {
+    "kelas": "tempe goreng",
+    "satuan": "potong",
+    "langkah": 1,
+    "batas_atas": 4,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": true,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "CP0083",
+        "nama_tkpi": "Tempe pasar, goreng",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "tahu goreng",
+    "satuan": "potong",
+    "langkah": 1,
+    "batas_atas": 4,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": true,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "CP0062",
+        "nama_tkpi": "Tahu goreng",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "mie ayam",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": true,
+    "varian": [
+      {
+        "kode_tkpi": "AP0085",
+        "nama_tkpi": "Mie ayam",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "rendang",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 2,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "FP0062",
+        "nama_tkpi": "Daging sapi, rendang, masakan",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "sate",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "FP0461",
+        "nama_tkpi": "Sate ayam",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "nasi putih",
+    "satuan": "porsi",
+    "langkah": 0.5,
+    "batas_atas": 2,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "AP0001",
+        "nama_tkpi": "Nasi",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "sambal",
+    "satuan": "sendok",
+    "langkah": 1,
+    "batas_atas": 3,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "NP0150",
+        "nama_tkpi": "Sambal/sambal terasi",
+        "bawaan": true
+      },
+      {
+        "kode_tkpi": "NP0177",
+        "nama_tkpi": "Sambal hijau",
+        "bawaan": false
+      },
+      {
+        "kode_tkpi": "CP0180",
+        "nama_tkpi": "Sambal kacang",
+        "bawaan": false
+      }
+    ]
+  },
+  {
+    "kelas": "ayam goreng",
+    "satuan": "potong",
+    "langkah": 1,
+    "batas_atas": 2,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": true,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "FP0029",
+        "nama_tkpi": "Ayam goreng Pasundan, bagian dada",
+        "bawaan": true
+      },
+      {
+        "kode_tkpi": "FP0030",
+        "nama_tkpi": "Ayam goreng Pasundan, bagian paha",
+        "bawaan": false
+      },
+      {
+        "kode_tkpi": "FP0132",
+        "nama_tkpi": "Ayam, sayap, goreng",
+        "bawaan": false
+      }
+    ]
+  },
+  {
+    "kelas": "pempek",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": false,
+    "varian": [
+      {
+        "kode_tkpi": "GP0077",
+        "nama_tkpi": "Empek-empek/Pempek adaan, masakan",
+        "bawaan": false
+      },
+      {
+        "kode_tkpi": "GP0078",
+        "nama_tkpi": "Empek-empek/Pempek belida, masakan",
+        "bawaan": false
+      },
+      {
+        "kode_tkpi": "GP0079",
+        "nama_tkpi": "Empek-empek/Pempek kapal selam, masakan",
+        "bawaan": true
+      },
+      {
+        "kode_tkpi": "GP0080",
+        "nama_tkpi": "Empek-empek/Pempek kelesan, masakan",
+        "bawaan": false
+      },
+      {
+        "kode_tkpi": "GP0081",
+        "nama_tkpi": "Empek-empek/Pempek kulit, masakan",
+        "bawaan": false
+      }
+    ]
+  },
+  {
+    "kelas": "soto",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": true,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": true,
+    "varian": [
+      {
+        "kode_tkpi": "FP0078",
+        "nama_tkpi": "Soto kudus, masakan",
+        "bawaan": true
+      },
+      {
+        "kode_tkpi": "FP0083",
+        "nama_tkpi": "Soto sukaraja, masakan",
+        "bawaan": false
+      },
+      {
+        "kode_tkpi": "FP0076",
+        "nama_tkpi": "Soto betawi, masakan",
+        "bawaan": false
+      }
+    ]
+  },
+  {
+    "kelas": "sayur bening",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": false,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": true,
+    "varian": [
+      {
+        "kode_tkpi": "DP0663",
+        "nama_tkpi": "Sayur bening bayam",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "tumis kangkung",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": false,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": true,
+    "varian": [
+      {
+        "kode_tkpi": "DP0419",
+        "nama_tkpi": "Kangkung, tumis",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "sayur lodeh",
+    "satuan": "porsi",
+    "langkah": 1,
+    "batas_atas": 1,
+    "bisa_dideteksi": false,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": true,
+    "varian": [
+      {
+        "kode_tkpi": "DP0665",
+        "nama_tkpi": "Sayur lodeh",
+        "bawaan": true
+      }
+    ]
+  },
+  {
+    "kelas": "timun",
+    "satuan": "potong",
+    "langkah": 1,
+    "batas_atas": 3,
+    "bisa_dideteksi": false,
+    "dihitung_per_potong": false,
+    "tidak_boleh_dikurangi": true,
+    "varian": [
+      {
+        "kode_tkpi": "DR0109",
+        "nama_tkpi": "Ketimun/lepang, segar",
+        "bawaan": true
+      }
+    ]
+  }
+]

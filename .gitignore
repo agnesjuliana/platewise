@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# file contoh env boleh di-commit
+!.env.example
+
+# foto upload lokal
+/uploads
+
+# Prisma client hasil generate
+/src/generated
+
+/contoh-json

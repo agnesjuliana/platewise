@@ -1,0 +1,62 @@
+# PlateWise: Postgres + layanan ML (FastAPI) + web (opsional).
+# Dev: `docker compose up -d db ml`, lalu jalankan Next.js di laptop dengan `npm run dev`.
+# Produksi lokal: `docker compose --profile prod up -d --build`.
+name: platewise
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-platewise}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-platewise}
+      POSTGRES_DB: ${POSTGRES_DB:-platewise}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml:
+    build:
+      context: ./integration
+      dockerfile: ../docker/ml.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${ML_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  web:
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-platewise}:${POSTGRES_PASSWORD:-platewise}@db:5432/${POSTGRES_DB:-platewise}
+      ML_API_URL: http://ml:8000
+      AUTH_SECRET: ${AUTH_SECRET:?isi AUTH_SECRET di .env}
+      AUTH_TRUST_HOST: "true"
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      ml:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  uploads:

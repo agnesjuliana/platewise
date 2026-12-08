@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id" data-palet="daun">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlateWise · Foto piringmu, tahu gizinya</title>
+  <meta name="description" content="PlateWise mengenali lauk Indonesia dari foto piringmu, memperkirakan gizinya dari TKPI, dan memberi saran kecil supaya makananmu mendekati 1/3 AKG." />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ilustrasi piring dipakai ulang di beberapa tempat -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="plate-art" viewBox="0 0 320 320">
+        <circle cx="160" cy="160" r="150" fill="#ffffff" />
+        <circle cx="160" cy="160" r="150" fill="none" stroke="#E9E1D2" stroke-width="4" />
+        <circle cx="160" cy="160" r="118" fill="#FBF7F0" />
+        <!-- nasi putih -->
+        <g>
+          <ellipse cx="118" cy="128" rx="62" ry="50" fill="#F4F1EA" />
+          <g fill="#E6E0D4">
+            <ellipse cx="96" cy="118" rx="6" ry="3" transform="rotate(-20 96 118)" />
+            <ellipse cx="116" cy="106" rx="6" ry="3" transform="rotate(15 116 106)" />
+            <ellipse cx="136" cy="122" rx="6" ry="3" transform="rotate(-35 136 122)" />
+            <ellipse cx="108" cy="140" rx="6" ry="3" transform="rotate(25 108 140)" />
+            <ellipse cx="130" cy="148" rx="6" ry="3" transform="rotate(-10 130 148)" />
+            <ellipse cx="88" cy="136" rx="6" ry="3" transform="rotate(40 88 136)" />
+            <ellipse cx="148" cy="104" rx="6" ry="3" transform="rotate(5 148 104)" />
+          </g>
+        </g>
+        <!-- rendang -->
+        <g>
+          <path d="M188 92c22-10 50-2 58 18 9 22-6 44-28 48-24 5-46-6-48-26-2-16 6-32 18-40z" fill="#6B3A1E" />
+          <path d="M196 104c12-6 30-2 36 10" stroke="#8C5329" stroke-width="6" fill="none" stroke-linecap="round" />
+          <circle cx="214" cy="132" r="4" fill="#8C5329" />
+        </g>
+        <!-- tempe goreng -->
+        <g>
+          <rect x="170" y="182" width="54" height="34" rx="6" fill="#C98A3A" transform="rotate(-12 197 199)" />
+          <rect x="182" y="210" width="54" height="34" rx="6" fill="#B87A2E" transform="rotate(8 209 227)" />
+          <g fill="#E7C27A">
+            <circle cx="186" cy="196" r="2.5" /><circle cx="198" cy="190" r="2.5" /><circle cx="210" cy="198" r="2.5" />
+            <circle cx="198" cy="226" r="2.5" /><circle cx="214" cy="232" r="2.5" /><circle cx="224" cy="224" r="2.5" />
+          </g>
+        </g>
+        <!-- sambal -->
+        <g>
+          <ellipse cx="112" cy="214" rx="30" ry="22" fill="#C8341C" />
+          <ellipse cx="104" cy="208" rx="10" ry="6" fill="#E4572E" />
+          <circle cx="122" cy="220" r="3" fill="#F08A5D" />
+        </g>
+        <!-- daun hiasan -->
+        <path d="M250 196c10-18 30-22 38-18-4 14-20 26-38 18z" fill="#2F7D4F" />
+      </symbol>
+
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15l-1-1z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="PlateWise, ke atas">
+      <img src="assets/logo-mark.svg" alt="" width="36" height="36" />
+      <span class="brand-word">Plate<span>Wise</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Bagian halaman">
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#piring">Piring</a>
+      <a href="#tanya">Tanya jawab</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#mulai">Coba PlateWise</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="ico"><use href="#leaf" /></svg> Pencatat makan untuk piring Indonesia</p>
+        <h1>Foto piringmu.<br /><em>Gizinya</em> kami hitungkan.</h1>
+        <p class="lead">Arahkan kamera ke nasi, rendang, dan sambal di depanmu. PlateWise mengenali lauknya, menghitung perkiraan gizinya, lalu memberi saran kecil supaya makanmu lebih seimbang.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#mulai">Mulai catat makan</a>
+          <a class="btn btn-ghost" href="#cara-kerja">Lihat cara kerjanya</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <ul class="float-chips">
+          <li class="chip chip-1"><span class="dot dot-primary"></span>Nasi putih · 1 centong</li>
+          <li class="chip chip-2"><span class="dot dot-accent"></span>Rendang · 1 potong</li>
+          <li class="chip chip-3"><span class="dot dot-highlight"></span>Saran: tambah sayur bening</li>
+        </ul>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ps-top"><span>Makan siang</span><span class="ps-time">12.41</span></div>
+            <div class="photo detect" data-detect>
+              <svg viewBox="0 0 320 320"><use href="#plate-art" /></svg>
+              <span class="bbox" style="--x:16%;--y:22%;--w:42%;--h:36%"><em>nasi putih <b>0,94</b></em></span>
+              <span class="bbox" style="--x:52%;--y:24%;--w:28%;--h:28%"><em>rendang <b>0,91</b></em></span>
+              <span class="bbox" style="--x:51%;--y:55%;--w:26%;--h:27%"><em>tempe goreng <b>0,88</b></em></span>
+              <span class="bbox" style="--x:23%;--y:59%;--w:21%;--h:18%"><em>sambal <b>0,86</b></em></span>
+            </div>
+            <div class="ps-sum">
+              <div>
+                <strong data-count="585">0</strong> <small>kkal</small>
+                <p>dari target 750 kkal per makan</p>
+              </div>
+              <div class="mini-ring" style="--p:78"><span>78%</span></div>
+            </div>
+            <div class="ps-macros">
+              <span><i class="m-p"></i>Protein 26 g</span>
+              <span><i class="m-k"></i>Karbo 62 g</span>
+              <span><i class="m-l"></i>Lemak 27 g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glance" role="list" aria-label="Sekilas">
+        <div role="listitem"><strong>10 lauk</strong><span>dikenali dari foto</span></div>
+        <div role="listitem"><strong>Data TKPI</strong><span>tabel gizi Indonesia</span></div>
+        <div role="listitem"><strong>⅓ AKG</strong><span>target tiap makan</span></div>
+        <div role="listitem"><strong>Riwayat</strong><span>dan dashboard mingguan</span></div>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section class="how tone-soft" id="cara-kerja">
+      <div class="wrap">
+        <h2 class="section-title">Sesederhana pamer makan siang ke teman.</h2>
+        <p class="section-lead">Foto, cek, simpan. Kalau ada yang salah tebak, betulkan dengan satu ketukan. Semua tersimpan di riwayatmu, jadi kamu bisa lihat polanya dari minggu ke minggu.</p>
+        <ol class="steps">
+          <li class="reveal"><span class="step-n">1</span><h3>Foto piringmu</h3><p>Model deteksi mengenali lauk yang ada di piring, lengkap dengan perkiraan porsinya.</p></li>
+          <li class="reveal"><span class="step-n">2</span><h3>Cek dan betulkan</h3><p>Ubah porsi atau varian kalau tebakannya meleset, dan tambahkan sayur yang belum terdeteksi.</p></li>
+          <li class="reveal"><span class="step-n">3</span><h3>Lihat gizi dan saran</h3><p>Perkiraan energi, protein, karbo, dan lemak dari TKPI, plus paling banyak lima saran perubahan.</p></li>
+        </ol>
+        <ul class="cloud" aria-label="Contoh hal yang bisa kamu lakukan">
+          <li>Foto makan siang</li><li>Itu tempe, bukan tahu</li><li>Nasinya setengah saja</li>
+          <li>Tambah sayur lodeh</li><li>Kurang protein, ya?</li><li>Sambalnya 2 sendok</li>
+          <li>Lihat minggu ini</li><li>Simpan ke riwayat</li><li>Mi ayam tanpa pangsit</li>
+          <li>Sate 5 tusuk</li><li>Tambah mentimun</li><li>Ganti ke porsi kecil</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FITUR / SCENES -->
+    <section class="scenes" id="fitur">
+      <div class="wrap">
+        <h2 class="section-title center">Satu aplikasi, dari foto sampai saran.</h2>
+      </div>
+
+      <!-- 1 Deteksi -->
+      <article class="scene reveal">
+        <div class="scene-copy">
+          <p class="who"><svg class="ico"><use href="#leaf" /></svg> Kamu, sebelum suapan pertama</p>
+          <blockquote>“Foto dulu, baru makan.”</blockquote>
+          <p>Satu foto sudah cukup. PlateWise mendeteksi 10 lauk yang paling sering ada di piring kita, dari ayam goreng sampai pempek, dan menandai masing-masing di fotonya.</p>
+          <ul class="tags">
+            <li>Ayam goreng</li><li>Mi ayam</li><li>Nasi putih</li><li>Pempek</li><li>Rendang</li>
+            <li>Sambal</li><li>Sate</li><li>Soto</li><li>Tahu goreng</li><li>Tempe goreng</li>
+          </ul>
+        </div>
+        <div class="scene-ui card">
+          <div class="photo detect" data-detect>
+            <svg viewBox="0 0 320 320" aria-hidden="true"><use href="#plate-art" /></svg>
+            <span class="bbox" style="--x:16%;--y:22%;--w:42%;--h:36%"><em>nasi putih</em></span>
+            <span class="bbox" style="--x:52%;--y:24%;--w:28%;--h:28%"><em>rendang</em></span>
+            <span class="bbox" style="--x:51%;--y:55%;--w:26%;--h:27%"><em>tempe goreng</em></span>
+            <span class="bbox" style="--x:23%;--y:59%;--w:21%;--h:18%"><em>sambal</em></span>
+          </div>
+          <p class="card-note">4 lauk terdeteksi · ketuk untuk mengubah</p>
+        </div>
+      </article>
+
+      <!-- 2 Koreksi -->
+      <article class="scene reveal flip">
+        <div class="scene-copy">
+          <p class="who"><svg class="ico"><use href="#leaf" /></svg> Kamu, saat tebakannya meleset</p>
+          <blockquote>“Itu tempe, bukan tahu.”</blockquote>
+          <p>Pilih varian yang benar dan atur porsinya. Angka gizinya langsung ikut berubah, lauk lain di piring tetap seperti semula.</p>
+        </div>
+        <div class="scene-ui card">
+          <div class="fix" data-fix>
+            <div class="fix-head">
+              <span class="fix-label">Lauk</span>
+              <div class="seg" role="radiogroup" aria-label="Varian lauk">
+                <button type="button" role="radio" aria-checked="false" data-variant="tahu">Tahu goreng</button>
+                <button type="button" role="radio" aria-checked="true" data-variant="tempe">Tempe goreng</button>
+              </div>
+            </div>
+            <div class="fix-head">
+              <span class="fix-label">Porsi</span>
+              <div class="stepper">
+                <button type="button" aria-label="Kurangi porsi" data-step="-1">−</button>
+                <output data-portion-label aria-live="polite">1 potong</output>
+                <button type="button" aria-label="Tambah porsi" data-step="1">+</button>
+              </div>
+            </div>
+            <div class="fix-result">
+              <div><strong data-fix-kcal>88</strong><small>kkal</small></div>
+              <div><strong data-fix-prot>5,2</strong><small>g protein</small></div>
+            </div>
+            <p class="card-note">Angka contoh per potong, bukan nilai resmi TKPI.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Manual -->
+      <article class="scene reveal">
+        <div class="scene-copy">
+          <p class="who"><svg class="ico"><use href="#leaf" /></svg> Kamu, dengan semangkuk sayur</p>
+          <blockquote>“Tambah sayur bening.”</blockquote>
+          <p>Sayur berkuah sering tidak kelihatan jelas di foto. Empat menu bisa kamu tambahkan sendiri, dan ikut dihitung ke total piringmu.</p>
+        </div>
+        <div class="scene-ui card">
+          <div class="manual" data-manual>
+            <p class="card-title">Tambah manual</p>
+            <div class="toggle-list">
+              <button type="button" aria-pressed="true" data-kcal="30">Sayur bening<small>1 mangkuk · 30 kkal</small></button>
+              <button type="button" aria-pressed="false" data-kcal="45">Tumis kangkung<small>1 porsi · 45 kkal</small></button>
+              <button type="button" aria-pressed="false" data-kcal="110">Sayur lodeh<small>1 mangkuk · 110 kkal</small></button>
+              <button type="button" aria-pressed="false" data-kcal="8">Mentimun<small>5 iris · 8 kkal</small></button>
+            </div>
+            <div class="manual-total">Total piring <strong data-manual-total>615</strong> kkal</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Gizi -->
+      <article class="scene reveal flip">
+        <div class="scene-copy">
+          <p class="who"><svg class="ico"><use href="#leaf" /></svg> Kamu, penasaran isinya</p>
+          <blockquote>“Sebenarnya sebanyak apa sih ini?”</blockquote>
+          <p>Perkiraan gizi diambil dari Tabel Komposisi Pangan Indonesia, lalu dibandingkan dengan sepertiga Angka Kecukupan Gizi harianmu. Tiap baris diberi label, jadi tidak cuma bergantung pada warna.</p>
+        </div>
+        <div class="scene-ui card">
+          <p class="card-title">Piring ini vs ⅓ AKG</p>
+          <ul class="bars">
+            <li><span>Energi</span><div class="bar"><i style="--v:78%"></i></div><em class="st st-low">↓ Kurang sedikit</em></li>
+            <li><span>Protein</span><div class="bar"><i style="--v:100%"></i></div><em class="st st-ok">✓ Pas</em></li>
+            <li><span>Karbo</span><div class="bar"><i style="--v:52%"></i></div><em class="st st-low">↓ Kurang</em></li>
+            <li><span>Lemak</span><div class="bar over"><i style="--v:100%"></i></div><em class="st st-high">↑ Lebih</em></li>
+          </ul>
+          <p class="card-note">Contoh: perempuan 19–29 tahun, AKG 2019.</p>
+        </div>
+      </article>
+
+      <!-- 5 Saran -->
+      <article class="scene reveal">
+        <div class="scene-copy">
+          <p class="who"><svg class="ico"><use href="#leaf" /></svg> Kamu, ingin lebih seimbang</p>
+          <blockquote>“Apa yang perlu kuubah?”</blockquote>
+          <p>Paling banyak lima saran, dan semuanya kecil: kurangi setengah centong, tambah sayur, ganti cara masak. Pilih yang mau kamu coba, lalu lihat totalnya bergeser.</p>
+        </div>
+        <div class="scene-ui card">
+          <div class="advice" data-advice data-base="806">
+            <p class="card-title">Saran untuk piring ini</p>
+            <label><input type="checkbox" data-delta="-180" /> Nasi jadi 1 centong <small>−180 kkal</small></label>
+            <label><input type="checkbox" data-delta="-88" /> Tempe goreng cukup 1 potong <small>−88 kkal</small></label>
+            <label><input type="checkbox" data-delta="-12" /> Sambal setengah sendok <small>−12 kkal</small></label>
+            <label><input type="checkbox" data-delta="30" /> Tambah sayur bening <small>+30 kkal, + serat</small></label>
+            <label><input type="checkbox" data-delta="-60" /> Ayam tanpa kulit <small>−60 kkal</small></label>
+            <div class="advice-total">
+              <span><span data-advice-now>806</span> kkal</span>
+              <span class="advice-target" data-advice-status>↑ Lebih dari target 750</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 Dashboard -->
+      <article class="scene reveal flip">
+        <div class="scene-copy">
+          <p class="who"><svg class="ico"><use href="#leaf" /></svg> Kamu, di akhir minggu</p>
+          <blockquote>“Minggu ini aku gimana?”</blockquote>
+          <p>Masuk dengan akunmu, dan setiap piring tersimpan di riwayat. Dashboard merangkum rata-rata harian dan hari mana yang paling dekat dengan target.</p>
+        </div>
+        <div class="scene-ui card">
+          <p class="card-title">Rata-rata per makan, 7 hari</p>
+          <div class="week" aria-label="Grafik contoh tujuh hari">
+            <div style="--h:62%"><i></i><span>Sen</span></div>
+            <div style="--h:88%"><i></i><span>Sel</span></div>
+            <div style="--h:74%"><i></i><span>Rab</span></div>
+            <div style="--h:96%" class="best"><i></i><span>Kam</span></div>
+            <div style="--h:110%" class="over"><i></i><span>Jum</span></div>
+            <div style="--h:81%"><i></i><span>Sab</span></div>
+            <div style="--h:92%"><i></i><span>Min</span></div>
+            <hr class="target-line" />
+          </div>
+          <p class="week-legend"><span><i style="background:var(--primary)"></i>Paling pas</span><span><i style="background:var(--accent)"></i>↑ Lebih dari target</span><span><i class="lg-line"></i>Target ⅓ AKG</span></p>
+          <div class="week-stats">
+            <div><strong>702</strong><small>kkal rata-rata</small></div>
+            <div><strong>18</strong><small>piring dicatat</small></div>
+            <div><strong>Kamis</strong><small>paling pas</small></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PIRING (showpiece) -->
+    <section class="plate-show tone-deep" id="piring">
+      <div class="wrap">
+        <h2 class="section-title center">Setiap piring punya <em>angka</em>-nya sendiri.</h2>
+        <p class="section-lead center">Cincin di sekeliling piring terisi sesuai energi yang kamu makan, dibandingkan target sekali makan. Pilih contoh menu dan lihat bedanya.</p>
+
+        <div class="menu-pick" role="radiogroup" aria-label="Contoh menu">
+          <button type="button" role="radio" aria-checked="true" data-menu="0">Nasi rendang</button>
+          <button type="button" role="radio" aria-checked="false" data-menu="1">Ayam goreng komplit</button>
+          <button type="button" role="radio" aria-checked="false" data-menu="2">Soto + nasi</button>
+        </div>
+
+        <div class="ring-stage">
+          <div class="ring-plate">
+            <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="92" class="ring-track" />
+              <circle cx="100" cy="100" r="92" class="ring-fill" data-ring />
+            </svg>
+            <svg class="ring-art" viewBox="0 0 320 320" aria-hidden="true"><use href="#plate-art" /></svg>
+          </div>
+          <div class="ring-info" aria-live="polite">
+            <p class="ring-kcal"><strong data-ring-kcal>585</strong> / 750 kkal</p>
+            <p class="ring-status" data-ring-status>↓ Sedikit di bawah target</p>
+            <ul class="macro-list" data-macros></ul>
+          </div>
+        </div>
+        <p class="fine center">Angka pada contoh ini adalah ilustrasi, bukan hasil perhitungan aplikasi.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="tanya">
+      <div class="wrap faq-grid">
+        <h2 class="section-title">Pertanyaan yang sering muncul</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Apakah PlateWise alat medis?</summary>
+            <p>Bukan. PlateWise adalah alat bantu pencatatan pribadi. Angkanya perkiraan, jadi untuk kebutuhan diet khusus atau kondisi kesehatan, tetap konsultasikan dengan ahli gizi atau dokter.</p>
+          </details>
+          <details>
+            <summary>Makanan apa saja yang bisa dikenali?</summary>
+            <p>Dari foto: ayam goreng, mi ayam, nasi putih, pempek, rendang, sambal, sate, soto, tahu goreng, dan tempe goreng. Sayur bening, tumis kangkung, sayur lodeh, dan mentimun bisa kamu tambahkan manual.</p>
+          </details>
+          <details>
+            <summary>Seberapa akurat hasilnya?</summary>
+            <p>Deteksi lauk memakai model YOLOv8s yang dilatih khusus untuk menu-menu di atas. Porsi dari foto tetap perkiraan, karena itu kamu selalu bisa mengubah porsi dan varian sebelum menyimpan.</p>
+          </details>
+          <details>
+            <summary>Dari mana data gizinya?</summary>
+            <p>Dari Tabel Komposisi Pangan Indonesia (TKPI). Targetnya memakai sepertiga Angka Kecukupan Gizi (AKG) sebagai patokan untuk sekali makan.</p>
+          </details>
+          <details>
+            <summary>Kenapa saran dibatasi lima?</summary>
+            <p>Supaya mudah dijalankan. Perubahan kecil yang benar-benar dilakukan lebih berguna daripada daftar panjang yang dilewati.</p>
+          </details>
+          <details>
+            <summary>Apa yang terjadi dengan foto dan dataku?</summary>
+            <p>Riwayat makan tersimpan di akunmu supaya dashboard bisa merangkumnya. <span class="todo">[Perlu diisi tim: kebijakan penyimpanan foto dan penghapusan data.]</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERITA -->
+    <section class="story tone-soft">
+      <div class="wrap story-card reveal">
+        <img src="assets/logo-mark.svg" alt="" width="64" height="64" />
+        <div>
+          <h2>Kenapa kami membuat PlateWise</h2>
+          <p>Aplikasi penghitung kalori kebanyakan paham burger dan salad, tapi bingung ketika melihat nasi, rendang, dan sambal di satu piring. Kami ingin alat yang mengerti makanan sehari-hari kita, dan memberi saran yang masuk akal untuk diikuti.</p>
+          <p class="todo">[Perkiraan: ganti paragraf ini dengan cerita tim dan nama anggota.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="mulai">
+      <div class="wrap center">
+        <img class="cta-mark" src="assets/logo-mark.svg" alt="" width="88" height="88" />
+        <h2 class="section-title center">Piring berikutnya, coba difoto dulu.</h2>
+        <p class="section-lead center">Masuk dengan akunmu dan mulai catat dari makan berikutnya.</p>
+        <a class="btn btn-primary btn-lg" href="#" data-todo-link>Coba PlateWise</a>
+        <p class="fine">Tautan aplikasi belum ada. <span class="todo">[Perlu diisi]</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand" href="#top"><img src="assets/logo-mark.svg" alt="" width="28" height="28" /><span class="brand-word">Plate<span>Wise</span></span></a>
+      <p>PlateWise adalah alat pencatatan pribadi, bukan alat diagnosis atau pengobatan.</p>
+      <p>© 2026 Tim PlateWise</p>
+    </div>
+  </footer>
+
+  <!-- Pengganti palet: untuk membandingkan, boleh dihapus saat rilis -->
+  <div class="palet-switch" role="radiogroup" aria-label="Pilih palet warna">
+    <span>Palet</span>
+    <button type="button" role="radio" aria-checked="true" data-set-palet="daun" title="Daun Hijau"><i></i></button>
+    <button type="button" role="radio" aria-checked="false" data-set-palet="trendy" title="Trendy"><i></i></button>
+    <button type="button" role="radio" aria-checked="false" data-set-palet="earthy" title="Earthy"><i></i></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
